@@ -157,6 +157,9 @@ void sell() {
 
         // 유효하지 않는 item은 pass
         if (!pkgInfo[top.id].is_valid) continue;
+        if (pkgInfo[top.id].revenue - dist[pkgInfo[top.id].dest] != top.earn) {
+            continue;
+        }
 
         ret = top.id;
         pkgInfo[top.id].is_valid = false;
@@ -174,6 +177,9 @@ void change() {
 }
 
 int main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+
     int Q, CMD; cin >> Q;
 
     for (int q = 1; q <= Q; q++) {
